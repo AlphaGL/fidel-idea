@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Energy Monitor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="setup-warning" class="banner hidden" style="max-width:1080px;margin:20px auto"></div>
+
+  <!-- ================= AUTH SCREEN ================= -->
+  <div id="auth-screen" class="auth-screen hidden">
+    <div class="auth-card">
+      <h1>Energy Monitor</h1>
+      <p class="muted" style="margin-top:2px">Know what your building is doing.</p>
+
+      <div class="auth-tabs">
+        <button id="tab-signin" class="auth-tab active" type="button">Sign in</button>
+        <button id="tab-signup" class="auth-tab" type="button">Create account</button>
+      </div>
+
+      <form id="form-signin">
+        <input id="si-email" type="email" placeholder="Email" autocomplete="email" required />
+        <input id="si-password" type="password" placeholder="Password" autocomplete="current-password" required />
+        <button class="primary-btn" type="submit">Sign in</button>
+      </form>
+
+      <form id="form-signup" class="hidden">
+        <input id="su-name" type="text" placeholder="Full name" required />
+        <input id="su-email" type="email" placeholder="Email" autocomplete="email" required />
+        <input id="su-password" type="password" placeholder="Password (min 6 characters)" minlength="6" autocomplete="new-password" required />
+        <div class="role-pick">
+          <label class="role-card">
+            <input type="radio" name="role" value="customer" checked />
+            <div>
+              <strong>Home / Business</strong>
+              <span>See my own energy use and alerts</span>
+            </div>
+          </label>
+          <label class="role-card">
+            <input type="radio" name="role" value="installer" />
+            <div>
+              <strong>Installer</strong>
+              <span>Monitor all my customers' sites</span>
+            </div>
+          </label>
+        </div>
+        <button class="primary-btn" type="submit">Create account</button>
+      </form>
+
+      <p id="auth-msg" class="auth-msg"></p>
+    </div>
+  </div>
+
+  <!-- ================= TOP BAR (both apps) ================= -->
+  <header id="topbar" class="topbar hidden">
+    <div>
+      <h1>Energy Monitor</h1>
+      <p id="topbar-role" class="subtitle"></p>
+    </div>
+    <div class="topbar-right">
+      <span id="last-refresh" class="muted"></span>
+      <span id="user-email" class="muted"></span>
+      <button id="signout-btn" class="ghost-btn" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <!-- ================= INSTALLER APP ================= -->
+  <main id="app-installer" class="hidden">
+    <section id="alerts-section" class="hidden">
+      <div id="alerts"></div>
+    </section>
+
+    <section class="tiles">
+      <div class="tile">
+        <div class="tile-label">Live load (all sites)</div>
+        <div class="tile-value"><span id="stat-live">–</span><span class="tile-unit">W</span></div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">Energy today</div>
+        <div class="tile-value"><span id="stat-kwh">–</span><span class="tile-unit">kWh</span></div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">Sites online</div>
+        <div class="tile-value"><span id="stat-online">–</span></div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">Sites with issues</div>
+        <div class="tile-value"><span id="stat-alerts">–</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sites</h2>
+      <div id="site-list" class="site-grid"></div>
+    </section>
+
+    <section id="site-detail" class="hidden">
+      <div class="detail-head">
+        <h2 id="detail-name"></h2>
+        <span id="detail-status"></span>
+      </div>
+      <div id="detail-sources" class="source-rows"></div>
+
+      <div class="chart-card">
+        <div class="chart-head">
+          <div>
+            <h3>Power — last 24 hours</h3>
+            <div id="chart-legend" class="legend"></div>
+          </div>
+          <button id="table-toggle" class="ghost-btn" type="button">View table</button>
+        </div>
+        <div class="chart-wrap"><canvas id="chart"></canvas></div>
+        <div id="table-wrap" class="table-wrap hidden">
+          <table id="data-table"></table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= CUSTOMER APP (kept simple) ================= -->
+  <main id="app-customer" class="hidden">
+    <div id="cust-status" class="big-status"></div>
+
+    <section class="tiles">
+      <div class="tile">
+        <div class="tile-label">Using right now</div>
+        <div class="tile-value"><span id="cust-live">–</span><span class="tile-unit">W</span></div>
+      </div>
+      <div class="tile">
+        <div class="tile-label">Used today</div>
+        <div class="tile-value"><span id="cust-kwh">–</span><span class="tile-unit">kWh</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Your power sources</h2>
+      <div id="cust-sources" class="source-rows"></div>
+    </section>
+
+    <section>
+      <h2>Alerts</h2>
+      <div id="cust-alerts"></div>
+    </section>
+  </main>
+
+  <footer id="page-footer" class="muted hidden">
+    Data refreshes every 30 s · Powered by your ESP32 energy nodes
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
